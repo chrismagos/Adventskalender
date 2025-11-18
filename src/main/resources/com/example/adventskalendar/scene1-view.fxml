@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="750.0" prefWidth="1500.0" spacing="20.0" style="-fx-background-image: url('background.gif'); -fx-background-size: 1600; -fx-background-repeat: no-repeat" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.adventskalendar.SceneController">
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+  </padding>
+   <GridPane prefHeight="33.0" prefWidth="1460.0">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+
+     </columnConstraints>
+     <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+
+     </rowConstraints>
+      <children>
+         <ImageView fx:id="imgLockUnlocked" fitHeight="65.0" fitWidth="49.0" opacity="0.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT">
+            <GridPane.margin>
+               <Insets />
+            </GridPane.margin>
+            <image>
+               <Image url="@../../../lockUnlocked.png" />
+            </image></ImageView>
+         <Label text="Adventskalender" textFill="WHITE" GridPane.halignment="CENTER">
+            <font>
+               <Font name="Forte" size="50.0" />
+            </font>
+         </Label>
+         <ImageView fx:id="imgLockLocked" fitHeight="65.0" fitWidth="49.0" onMouseClicked="#hackerModeSwitch" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT">
+            <GridPane.margin>
+               <Insets />
+            </GridPane.margin>
+            <image>
+               <Image url="@../../../lockLocked.png" />
+            </image></ImageView>
+         <ImageView fitHeight="95.0" fitWidth="76.0" onMouseClicked="#onMousePressed" onMousePressed="#onMousePressed" onMouseReleased="#reset" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT">
+            <image>
+               <Image url="@../../../reset.png" />
+            </image>
+            <GridPane.margin>
+               <Insets right="60.0" />
+            </GridPane.margin>
+         </ImageView>
+         <ImageView fx:id="imgResetClicked" fitHeight="95.0" fitWidth="76.0" onMouseClicked="#onMousePressed" onMousePressed="#onMousePressed" onMouseReleased="#reset" opacity="0.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT">
+            <image>
+               <Image url="@../../../resetClicked.png" />
+            </image>
+            <GridPane.margin>
+               <Insets right="60.0" />
+            </GridPane.margin>
+         </ImageView>
+         <Label fx:id="lbCountdown" prefHeight="46.0" prefWidth="269.0" textFill="WHITE">
+            <font>
+               <Font name="System Bold" size="30.0" />
+            </font>
+            <GridPane.margin>
+               <Insets left="185.0" />
+            </GridPane.margin>
+         </Label>
+         <Label fx:id="lbCurrentDate" prefHeight="57.0" prefWidth="168.0" textFill="WHITE">
+            <font>
+               <Font name="System Bold" size="30.0" />
+            </font>
+         </Label>
+         <Slider fx:id="sliderVolume" blockIncrement="1.0" majorTickUnit="10.0" onDragDone="#changeVolume" onMouseClicked="#changeVolume" onMouseDragged="#changeVolume" prefHeight="14.0" prefWidth="1080.0" showTickLabels="true" showTickMarks="true" value="50.0" GridPane.halignment="RIGHT">
+            <GridPane.margin>
+               <Insets left="1000.0" right="200.0" top="25.0" />
+            </GridPane.margin>
+         </Slider>
+      </children>
+      <VBox.margin>
+         <Insets bottom="45.0" />
+      </VBox.margin>
+   </GridPane>
+   <GridPane prefHeight="696.0" prefWidth="1465.0">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+     </columnConstraints>
+     <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+     </rowConstraints>
+      <VBox.margin>
+         <Insets bottom="-35.0" />
+      </VBox.margin>
+      <children>
+         <BorderPane prefHeight="119.0" prefWidth="260.0" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+            <GridPane.margin>
+               <Insets bottom="130.0" left="20.0" right="300.0" top="20.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn10" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="87.0" prefWidth="244.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="10" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0">
+            <GridPane.margin>
+               <Insets bottom="15.0" left="240.0" right="20.0" top="70.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn24" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="154.0" prefWidth="254.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="24" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                  <Font name="System Bold" size="34.0" />
+                  </font>
+               </Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="43.0" prefWidth="58.0">
+            <GridPane.margin>
+               <Insets bottom="10.0" left="25.0" right="280.0" top="140.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn20" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="88.0" prefWidth="230.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="20" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <BorderPane.margin>
+                     <Insets />
+                  </BorderPane.margin>
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+            <GridPane.margin>
+               <Insets bottom="120.0" left="30.0" right="300.0" top="20.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn4" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="98.0" prefWidth="201.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="4" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+            <GridPane.margin>
+               <Insets bottom="140.0" left="240.0" right="15.0" top="10.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn18" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="89.0" prefWidth="258.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="18" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+            <GridPane.margin>
+               <Insets left="110.0" right="70.0" top="140.0" />
+            </GridPane.margin>
+            <top>
+               <ImageView fitHeight="75.0" fitWidth="114.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER" />
+               <Button fx:id="btn22" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="98.0" prefWidth="346.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="22" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                      <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="62.0" prefWidth="125.0" GridPane.columnIndex="2">
+            <GridPane.margin>
+               <Insets bottom="125.0" left="150.0" right="30.0" top="10.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn6" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="102.0" prefWidth="335.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="6" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2">
+            <GridPane.margin>
+               <Insets bottom="5.0" left="10.0" right="220.0" top="130.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn3" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="102.0" prefWidth="280.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="3" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets bottom="15.0" left="10.0" right="240.0" top="100.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn23" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="123.0" prefWidth="274.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="23" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets bottom="40.0" left="285.0" right="10.0" top="60.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn16" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="132.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="16" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets bottom="110.0" left="10.0" right="280.0" top="35.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn2" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="112.0" prefWidth="255.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="2" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets bottom="70.0" left="260.0" right="5.0" top="70.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn5" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="96.0" prefWidth="231.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="5" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets left="20.0" right="250.0" top="150.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn14" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="82.0" prefWidth="236.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="14" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets bottom="120.0" left="20.0" right="250.0" top="15.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn1" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="97.0" prefWidth="223.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="1" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets bottom="70.0" left="290.0" right="10.0" top="15.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn12" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="147.0" prefWidth="188.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="12" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <GridPane.margin>
+               <Insets left="60.0" right="210.0" top="140.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn19" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="92.0" prefWidth="234.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="19" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="90.0" left="30.0" right="270.0" top="25.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn11" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="118.0" prefWidth="201.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="11" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="130.0" left="260.0" right="20.0" top="10.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn21" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="94.0" prefWidth="213.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="21" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="30.0" left="240.0" right="30.0" top="120.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn15" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="90.0" prefWidth="309.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="15" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="110.0" left="10.0" right="270.0" top="20.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn7" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="101.0" prefWidth="214.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="7" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="140.0" left="260.0" right="10.0" top="10.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn13" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="83.0" prefWidth="218.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="13" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="5.0" left="120.0" right="140.0" top="130.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn9" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="85.0" prefWidth="506.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="9" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="90.0" left="270.0" right="30.0" top="10.0" />
+            </GridPane.margin>
+            <center>
+               <Button fx:id="btn17" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="134.0" prefWidth="198.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="17" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </center>
+         </BorderPane>
+         <BorderPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+            <GridPane.margin>
+               <Insets bottom="5.0" left="20.0" right="240.0" top="100.0" />
+            </GridPane.margin>
+            <top>
+               <Button fx:id="btn8" mnemonicParsing="false" onAction="#onAnyButtonClicked" prefHeight="116.0" prefWidth="361.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 4px;" text="8" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="34.0" />
+                  </font></Button>
+            </top>
+         </BorderPane>
+      </children>
+   </GridPane>
+</VBox>
